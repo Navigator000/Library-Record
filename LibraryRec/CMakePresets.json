@@ -1,0 +1,49 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "clang-23-base",
+      "hidden": true,
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "EXPECTED_CLANG_VERSION": "23.1.5"
+      }
+    },
+
+    {
+      "name": "clang-23-debug",
+      "displayName": "Clang 23.1.5 Debug",
+      "inherits": "clang-23-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "clang-23-release",
+      "displayName": "Clang 23.1.5 Release",
+      "inherits": "clang-23-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "clang-23-debug",
+      "configurePreset": "clang-23-debug"
+    },
+    {
+      "name": "clang-23-release",
+      "configurePreset": "clang-23-release"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ int main() {
 	std::vector<int> years = {1925, 1960, 1949};
 	std::vector<int> counts = {3, 2, 5};
 
-	for (int i = 0; i < titles.size(); ++i) {
+	for (int i = 0; i < static_cast<int>(titles.size()); ++i) {
 		BookDetails book;
 		book.Book = titles[i];
 		book.Author = authors[i];
@@ -34,12 +34,12 @@ int main() {
 			break; 
 		}
 		
-		else if (choice < 1 || choice > titles.size()) {
+		else if (choice < 1 || choice > static_cast<int>(titles.size())) {
 			std::cout << "Invalid choice. Please try again." << std::endl;
 			continue;
 		}
 
-		else if (choice >= 1 && choice <= titles.size()) {
+		else if (choice >= 1 && choice <= static_cast<int>(titles.size())) {
 
 			std::cin.ignore(1000, '\n'); //ignore newline from bad formatting in the input 
 

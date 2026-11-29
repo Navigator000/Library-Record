@@ -16,3 +16,4 @@ int getAvailableCopies(const std::vector<BookDetails>& libraryRecords, std::stri
 void showSpinner(int duration);
 
 #endif
+
