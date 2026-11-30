@@ -4,6 +4,10 @@
 #include <thread>
 #include <chrono>
 
+// for thread sleep and spinner:
+// std::this_thread::sleep_for(std::chrono::milliseconds(100));
+// do not forget to include <thread> and <chrono> for the above to work
+
 int main() {
 
 	std::vector<BookDetails> libraryRecords;
@@ -22,37 +26,94 @@ int main() {
 		libraryRecords.push_back(book);
 	}
 
+	int test = getAvailableCopies(libraryRecords, "Gatsby"); // Example usage of getAvailableCopies
+	std::cout << "Available copies of Gatsby: " << test << std::endl;
+	std::this_thread::sleep_for(std::chrono::seconds(1)); // Sleep for 1 second to simulate processing time
+
 	while (true) {
-		std::cout << "Lending Active" << std::endl;
-		std::cout<<"1. Gatsby"<<"\n"
-			<< "2. Mockingbird" << "\n"
-			<< "3. 1984" << "\n";
-		std::cout << "Enter the book number to lend (or 0 to exit): ";
+		std::cout << "\nLibrary Management System\n";
+		std::cout << "1. Lend a Book\n";
+		std::cout << "2. Return a Book\n";
+		std::cout << "3. Check Available Copies\n";
+		std::cout << "4. Exit\n";
+		std::cout << "Enter your choice: ";
 		int choice;
 		std::cin >> choice;
-		if (choice == 0) {
+
+		if (choice == 4) {
 			break; 
 		}
-		
-		else if (choice < 1 || choice > static_cast<int>(titles.size())) {
+
+		else if (choice < 1 || choice > 4) {
 			std::cout << "Invalid choice. Please try again." << std::endl;
 			continue;
 		}
 
-		else if (choice >= 1 && choice <= static_cast<int>(titles.size())) {
+		else if (choice == 1) {
+			std::cout << "Lending Active" << std::endl;
+			std::cout<<"1. Gatsby"<<"\n"
+				<< "2. Mockingbird" << "\n"
+				<< "3. 1984" << "\n";
+			std::cout << "Enter the book number to lend (or 0 to exit): ";
+			int choice;
+			std::cin >> choice;
+			if (choice == 0) {
+				break; 
+			}
+			
+			else if (choice < 1 || choice > static_cast<int>(titles.size())) {
+				std::cout << "Invalid choice. Please try again." << std::endl;
+				continue;
+			}
 
-			std::cin.ignore(1000, '\n'); //ignore newline from bad formatting in the input 
+			else if (choice >= 1 && choice <= static_cast<int>(titles.size())) {
 
-			std::string borrowerName;
-			std::cout << "Enter borrower's name: ";
-			std::getline(std::cin, borrowerName);
+				std::cin.ignore(1000, '\n'); //ignore newline from bad formatting in the input 
 
-			// ass libraryRecords vector as the first arg
-			lendBook(libraryRecords, titles[choice - 1], borrowerName); //gg
+				std::string borrowerName;
+				std::cout << "Enter borrower's name: ";
+				std::getline(std::cin, borrowerName);
+
+				// ass libraryRecords vector as the first arg
+				lendBook(libraryRecords, titles[choice - 1], borrowerName); //gg
+			}
+
+			else {
+				std::cout << "Invalid choice. Please try again." << std::endl;
+			}
 		}
 
-		else {
-			std::cout << "Invalid choice. Please try again." << std::endl;
+		else if (choice == 2) {
+			std::cout << "Returning Active" << std::endl;
+			std::cout << "Enter the book title to return: ";
+			std::string bookTitle;
+			std::cin.ignore(1000, '\n'); //ignore newline from bad formatting in the input 
+			std::getline(std::cin, bookTitle);
+
+			std::cout << "Enter borrower's name: ";
+			std::string borrowerName;
+			std::getline(std::cin, borrowerName);
+
+			std::cout << "Enter return date (YYYY-MM-DD): ";
+			std::string returnDate;
+			std::getline(std::cin, returnDate);
+
+			returnBook(libraryRecords, bookTitle, borrowerName, returnDate);
+		}
+
+		else if (choice == 3) {
+			std::cout << "Checking Available Copies" << std::endl;
+			std::cout << "Enter the book title to check: ";
+			std::string bookTitle;
+			std::cin.ignore(1000, '\n'); //ignore newline from bad formatting in the input 
+			std::getline(std::cin, bookTitle);
+
+			int availableCopies = getAvailableCopies(libraryRecords, bookTitle);
+			if (availableCopies > 0) {
+				std::cout << "Available copies of \"" << bookTitle << "\": " << availableCopies << std::endl;
+			} else {
+				std::cout << "No copies available for \"" << bookTitle << "\"." << std::endl;
+			}
 		}
 	}
 }

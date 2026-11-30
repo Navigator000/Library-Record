@@ -10,4 +10,5 @@ endif()
 add_executable(LibraryRec
     LibFuncs.cpp
     Library.cpp
+    LibFuncs.h
 )
