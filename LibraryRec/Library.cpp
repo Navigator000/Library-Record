@@ -1,15 +1,26 @@
-#include <iostream>
 #include "LibFuncs.h"
 #include <vector>
 #include <thread>
-#include <chrono>
+# include <csignal>
+#include <csignal>
+#include <iostream>
+#include <signal.h>
 
-// for thread sleep and spinner:
+
 // std::this_thread::sleep_for(std::chrono::milliseconds(100));
 // do not forget to include <thread> and <chrono> for the above to work
 
-int main() {
+namespace{
+	volatile std::sig_atomic_t stop = 0; // flag var
+}
+void keyboardInterruptHandler(int signal) {
+	if (signal == SIGINT){
+		stop = 1;
+	};
+}
 
+int main() {
+	std::signal(SIGINT, keyboardInterruptHandler); //init keyboardInterruptHandler
 	std::vector<BookDetails> libraryRecords;
 	libraryRecords.reserve(100); // reserve for 100 books
 	std::vector<std::string> titles = {"Gatsby", "Mockingbird", "1984"};
@@ -18,7 +29,7 @@ int main() {
 	std::vector<int> counts = {3, 2, 5};
 
 	for (int i = 0; i < static_cast<int>(titles.size()); ++i) {
-		BookDetails book;
+		BookDetails book; 
 		book.Book = titles[i];
 		book.Author = authors[i];
 		book.Year = years[i];
@@ -26,16 +37,12 @@ int main() {
 		libraryRecords.push_back(book);
 	}
 
-	int test = getAvailableCopies(libraryRecords, "Gatsby"); // Example usage of getAvailableCopies
-	std::cout << "Available copies of Gatsby: " << test << std::endl;
-	std::this_thread::sleep_for(std::chrono::seconds(1)); // Sleep for 1 second to simulate processing time
-
-	while (true) {
+	while (!stop) {
 		std::cout << "\nLibrary Management System\n";
 		std::cout << "1. Lend a Book\n";
 		std::cout << "2. Return a Book\n";
 		std::cout << "3. Check Available Copies\n";
-		std::cout << "4. Exit\n";
+		std::cout << "4. Exit (^C also optional)\n ";
 		std::cout << "Enter your choice: ";
 		int choice;
 		std::cin >> choice;
@@ -54,14 +61,11 @@ int main() {
 			std::cout<<"1. Gatsby"<<"\n"
 				<< "2. Mockingbird" << "\n"
 				<< "3. 1984" << "\n";
-			std::cout << "Enter the book number to lend (or 0 to exit): ";
+			std::cout << "Enter the book number to lend:";
 			int choice;
-			std::cin >> choice;
-			if (choice == 0) {
-				break; 
-			}
+			std::cin >> choice; // todo: fix garbage variable bug after ^C
 			
-			else if (choice < 1 || choice > static_cast<int>(titles.size())) {
+			if (choice < 1 || choice > static_cast<int>(titles.size())) { //this 
 				std::cout << "Invalid choice. Please try again." << std::endl;
 				continue;
 			}
@@ -74,7 +78,7 @@ int main() {
 				std::cout << "Enter borrower's name: ";
 				std::getline(std::cin, borrowerName);
 
-				// ass libraryRecords vector as the first arg
+				// add libraryRecords vector as the first arg
 				lendBook(libraryRecords, titles[choice - 1], borrowerName); //gg
 			}
 
@@ -83,7 +87,7 @@ int main() {
 			}
 		}
 
-		else if (choice == 2) {
+		else if (choice == 2) { // this 
 			std::cout << "Returning Active" << std::endl;
 			std::cout << "Enter the book title to return: ";
 			std::string bookTitle;
@@ -116,4 +120,6 @@ int main() {
 			}
 		}
 	}
+	std::cout << "\nKeyboard interrupt" << std::endl;
+	return 0;
 }

@@ -14,6 +14,8 @@ void lendBook(std::vector<BookDetails>& libraryRecords, std::string bookTitle, s
 void returnBook(std::vector<BookDetails>& libraryRecords, std::string bookTitle, std::string borrowerName, std::string returnDate);
 int getAvailableCopies(const std::vector<BookDetails>& libraryRecords, std::string bookTitle);
 void showSpinner(int duration);
+void showCursor();
+void hideCursor();
 
 #endif
 

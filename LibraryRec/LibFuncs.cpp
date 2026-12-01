@@ -57,7 +57,7 @@ void lendBook(std::vector<BookDetails>& libraryRecords, std::string bookTitle, s
 
 void returnBook(std::vector<BookDetails>& libraryRecords, std::string bookTitle, std::string borrowerName, std::string returnDate) {
 	int BookCapacity = getAvailableCopies(libraryRecords, bookTitle);
-	if (BookCapacity >= 5) {
+	if (BookCapacity >= 33) { // Assuming 33 is the maximum capacity for any book (so 1 )
 		std::cout << "Cannot return book. Library is at full capacity for \"" << bookTitle << "\"." << std::endl;
 		return;
 	}
