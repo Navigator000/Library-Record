@@ -31,7 +31,7 @@ int getAvailableCopies(const std::vector<BookDetails>& libraryRecords, std::stri
 		}
 	}
 	return 0;
-}
+} 
 
 void lendBook(std::vector<BookDetails>& libraryRecords, std::string bookTitle, std::string borrowerName) {
 	std::cout << "Lending book: " << bookTitle << " to " << borrowerName << std::endl;

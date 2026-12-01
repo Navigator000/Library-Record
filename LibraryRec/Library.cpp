@@ -6,7 +6,6 @@
 #include <iostream>
 #include <signal.h>
 
-
 // std::this_thread::sleep_for(std::chrono::milliseconds(100));
 // do not forget to include <thread> and <chrono> for the above to work
 
@@ -21,7 +20,7 @@ void keyboardInterruptHandler(int signal) {
 
 int main() {
 	std::signal(SIGINT, keyboardInterruptHandler); //init keyboardInterruptHandler
-	std::vector<BookDetails> libraryRecords;
+	std::vector<BookDetails> libraryRecords; // 
 	libraryRecords.reserve(100); // reserve for 100 books
 	std::vector<std::string> titles = {"Gatsby", "Mockingbird", "1984"};
 	std::vector<std::string> authors = {"Fitzgerald", "Lee", "Orwell"};
@@ -69,7 +68,7 @@ int main() {
 				std::cout << "Invalid choice. Please try again." << std::endl;
 				continue;
 			}
-
+			
 			else if (choice >= 1 && choice <= static_cast<int>(titles.size())) {
 
 				std::cin.ignore(1000, '\n'); //ignore newline from bad formatting in the input 
